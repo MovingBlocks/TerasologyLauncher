@@ -129,6 +129,15 @@ If you are adding a new file it should have a header like this (automatically av
 // SPDX-License-Identifier: Apache-2.0
 ```
 
+## Running the Tests
+
+Run `./gradlew test` plainly.
+Don't copy the `JAVA_TOOL_OPTIONS` from the CI workflow (`-Dtestfx.robot=glass -Dtestfx.headless=true -Dprism.verbose=true`): they swap TestFX onto Monocle, and `openjfx-monocle` 17.0.10 ships no macOS/aarch64 native.
+On an Apple Silicon Mac that takes down over a quarter of the suite in `FxToolkit.registerPrimaryStage`, which looks like real failures in whatever change you are testing; `--add-exports` / `--add-opens` don't help.
+Headless runs are judged by the Linux CI.
+
+If tests fail locally, run them on `master` too before blaming the change under review.
+
 ## How to Submit a Pull Request
 
 Pull requests are highly appreciated! Please follow the simple guidelines below.
